@@ -473,7 +473,9 @@ window.SITE_I18N = {
   "assets/example.jpg": "assets/example.jpg",
   "(c) The Masonic Order of Saint Patrick <span>Quis Separabit</span>": "(c) L’Ordre Maçonnique de Saint-Patrick <span>Quis Separabit</span>",
   "Public information, news and archival updates from the Masonic Order of Saint Patrick.": "Informations publiques, actualités et mises à jour d’archives de l’Ordre Maçonnique de Saint-Patrick.",
-  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge (Angleterre). Grands Commandeurs (Grand Commanders), de gauche à droite : D. Allen Surratt, KGC ; David L. Hargett, KGC ; Paul W. Johnston, KGC."
+  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge (Angleterre). Grands Commandeurs (Grand Commanders), de gauche à droite : D. Allen Surratt, KGC ; David L. Hargett, KGC ; Paul W. Johnston, KGC.",
+  "Ritual": "Rituel",
+  "Enter the Ritual access code.": "Saisissez le code d’accès au Rituel."
  },
  "el": {
   "Masonic Order of Saint Patrick home": "Αρχική σελίδα της Τεκτονικής Τάξης του Αγίου Πατρικίου",
@@ -948,7 +950,9 @@ window.SITE_I18N = {
   "assets/example.jpg": "assets/example.jpg",
   "(c) The Masonic Order of Saint Patrick <span>Quis Separabit</span>": "(c) Η Τεκτονική Τάξη του Αγίου Πατρικίου <span>Quis Separabit</span>",
   "Public information, news and archival updates from the Masonic Order of Saint Patrick.": "Δημόσιες πληροφορίες, νέα και ενημερώσεις αρχείου της Τεκτονικής Τάξης του Αγίου Πατρικίου.",
-  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge, Αγγλία. Μεγάλοι Διοικητές (Grand Commanders), από αριστερά προς τα δεξιά: D. Allen Surratt, KGC· David L. Hargett, KGC· Paul W. Johnston, KGC."
+  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge, Αγγλία. Μεγάλοι Διοικητές (Grand Commanders), από αριστερά προς τα δεξιά: D. Allen Surratt, KGC· David L. Hargett, KGC· Paul W. Johnston, KGC.",
+  "Ritual": "Τελετουργικό",
+  "Enter the Ritual access code.": "Εισαγάγετε τον κωδικό πρόσβασης του Τελετουργικού."
  },
  "es": {
   "Masonic Order of Saint Patrick home": "Inicio de la Orden Masónica de San Patricio",
@@ -1423,7 +1427,9 @@ window.SITE_I18N = {
   "assets/example.jpg": "assets/example.jpg",
   "(c) The Masonic Order of Saint Patrick <span>Quis Separabit</span>": "(c) La Orden Masónica de San Patricio <span>Quis Separabit</span>",
   "Public information, news and archival updates from the Masonic Order of Saint Patrick.": "Información pública, noticias y actualizaciones de archivo de la Orden Masónica de San Patricio.",
-  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge (Inglaterra). Grandes Comendadores (Grand Commanders), de izquierda a derecha: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC."
+  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge (Inglaterra). Grandes Comendadores (Grand Commanders), de izquierda a derecha: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.",
+  "Ritual": "Ritual",
+  "Enter the Ritual access code.": "Introduce el código de acceso al Ritual."
  },
  "pt": {
   "Masonic Order of Saint Patrick home": "Página inicial da Ordem Maçônica de São Patrício",
@@ -1898,6 +1904,8 @@ window.SITE_I18N = {
   "assets/example.jpg": "assets/example.jpg",
   "(c) The Masonic Order of Saint Patrick <span>Quis Separabit</span>": "(c) A Ordem Maçônica de São Patrício <span>Quis Separabit</span>",
   "Public information, news and archival updates from the Masonic Order of Saint Patrick.": "Informações públicas, notícias e atualizações de arquivo da Ordem Maçônica de São Patrício.",
-  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge, Inglaterra. Grão-Comendadores (Grand Commanders), da esquerda para a direita: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC."
+  "2015 Cambridge, England. Grand Commanders, left to right: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.": "2015, Cambridge, Inglaterra. Grão-Comendadores (Grand Commanders), da esquerda para a direita: D. Allen Surratt, KGC; David L. Hargett, KGC; Paul W. Johnston, KGC.",
+  "Ritual": "Ritual",
+  "Enter the Ritual access code.": "Digite o código de acesso ao Ritual."
  }
 };

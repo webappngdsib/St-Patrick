@@ -249,6 +249,31 @@ function wireNavigation() {
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
   });
+
+  // Use the compact "Menu" button whenever the full menu does not fit beside the
+  // brand and the language switch. Menu words are longer in some languages.
+  const header = document.querySelector(".site-header");
+  const fitNavigation = () => {
+    header.classList.remove("nav-compact");
+    if (getComputedStyle(nav).position === "absolute") return; // narrow screens already use the menu button
+    const brand = header.querySelector(".brand").getBoundingClientRect();
+    const lang = header.querySelector(".lang-switch")?.getBoundingClientRect();
+    const links = nav.querySelectorAll("a");
+    const first = links[0].getBoundingClientRect();
+    const last = links[links.length - 1].getBoundingClientRect();
+    const overflows = nav.scrollWidth > nav.clientWidth + 1 || first.left < brand.right + 4 || (lang && last.right > lang.left - 4);
+    header.classList.toggle("nav-compact", overflows);
+  };
+  let fitFrame = 0;
+  const scheduleFit = () => {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fitNavigation);
+  };
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("load", scheduleFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
+  window.I18N.onChange(scheduleFit);
+  scheduleFit();
 }
 
 function wireBuilder() {
@@ -328,6 +353,17 @@ document.querySelector("#lodge-search").addEventListener("input", (event) => ren
 document.querySelector("#toggle-officers").addEventListener("click", () => {
   showAllOfficers = !showAllOfficers;
   renderOfficers();
+});
+
+// The Ritual link asks for the same access code as the Builder before opening the ritual site.
+document.querySelector("#open-ritual").addEventListener("click", (event) => {
+  event.preventDefault();
+  const code = window.prompt(T("Enter the Ritual access code."));
+  if (code !== "1966") {
+    if (code !== null) window.alert(T("Incorrect access code."));
+    return;
+  }
+  window.location.href = event.currentTarget.href;
 });
 
 document.querySelector("#open-builder").addEventListener("click", (event) => {

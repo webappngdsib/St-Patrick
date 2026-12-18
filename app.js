@@ -1,5 +1,6 @@
 const defaultData = {
   lodges: [
+    { year: "2026", name: "Athenian Shamrock Lodge", jurisdiction: "Athens, Greece", status: "Consecrated", consecration: "Consecrated in Corfu on 19 December 2026 by the Grand Commander, Sir Knight Paul Weldon Johnston, KGC." },
     { year: "2026", name: "Limerick Lodge", jurisdiction: "Kentucky", status: "Chartered" },
     { year: "2025", name: "Downpatrick Lodge", jurisdiction: "Kansas", status: "Chartered" },
     { year: "2024", name: "Buru Lodge", jurisdiction: "Pacific North-West", status: "Chartered" },
@@ -105,6 +106,10 @@ function removeRetiredListings(content) {
   content.lodges = content.lodges.filter(
     ({ name }) => String(name).trim().toLowerCase() !== "eolas lodge t.i."
   );
+  const athenian = defaultData.lodges.find(item => item.name === "Athenian Shamrock Lodge");
+  const matchesAthenian = item => String(item.name || "").trim().toLowerCase() === "athenian shamrock lodge";
+  const existingAthenian = content.lodges.find(matchesAthenian);
+  content.lodges = [{ ...existingAthenian, ...athenian }, ...content.lodges.filter(item => !matchesAthenian(item))];
   content.officers = content.officers.filter(({ name }) => {
     const normalized = String(name).trim().toLowerCase().replace(/^sir knight\s+/, "");
     return !removedOfficers.has(normalized);
@@ -126,24 +131,33 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+if (window.SITE_I18N?.el) Object.assign(window.SITE_I18N.el, {
+  "Athens, Greece": "Αθήνα, Ελλάδα",
+  "Consecrated": "Καθιερωμένη",
+  "The meaning of our name (in Greek)": "Η σημασία του ονόματός μας",
+  "Consecrated in Corfu on 19 December 2026 by the Grand Commander, Sir Knight Paul Weldon Johnston, KGC.": "Καθιερώθηκε στην Κέρκυρα στις 19 Δεκεμβρίου 2026 από τον Μέγα Διοικητή, Ιππότη Paul Weldon Johnston, KGC."
+});
+
 const T = (text) => (window.I18N ? window.I18N.tr(text) : text);
 
 function renderLodges(filter = "") {
   const grid = document.querySelector("#lodge-grid");
   const term = filter.trim().toLowerCase();
   const lodges = data.lodges.filter((item) => {
-    const haystack = `${item.year} ${item.name} ${item.jurisdiction} ${item.status} ${T(item.name)} ${T(item.jurisdiction)} ${T(item.status || "")}`.toLowerCase();
+    const haystack = `${item.year} ${item.name} ${item.jurisdiction} ${item.status} ${item.consecration || ""} ${T(item.name)} ${T(item.jurisdiction)} ${T(item.status || "")}`.toLowerCase();
     return haystack.includes(term);
   });
 
   grid.innerHTML = lodges
     .map(
       (item) => `
-        <article class="lodge-card">
+        <article class="lodge-card${item.name === "Athenian Shamrock Lodge" ? " athenian-card" : ""}">
           <div>
             <span class="year">${escapeHtml(item.year)}</span>
             <h3>${escapeHtml(T(item.name))}</h3>
             <p>${escapeHtml(T(item.jurisdiction))}</p>
+            ${item.consecration ? `<p class="consecration-note">${escapeHtml(T(item.consecration))}</p>` : ""}
+            ${item.name === "Athenian Shamrock Lodge" ? `<button type="button" class="shamrock-info" data-shamrock-info aria-haspopup="dialog" aria-controls="shamrock-dialog"><span aria-hidden="true">☘️</span> ${escapeHtml(T("The meaning of our name (in Greek)"))}</button>` : ""}
           </div>
           <span class="status">${escapeHtml(T(item.status || "Listed"))}</span>
         </article>
@@ -349,6 +363,18 @@ function wireBuilder() {
   });
 }
 
+document.querySelector("#lodge-grid").addEventListener("click", (event) => {
+  if (!event.target.closest(".athenian-card")) return;
+  document.querySelector("#shamrock-dialog").showModal();
+});
+document.querySelector("#shamrock-close").addEventListener("click", () => document.querySelector("#shamrock-dialog").close());
+document.querySelector("#shamrock-dialog").addEventListener("click", event => {
+  if (event.target === event.currentTarget) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
+  }
+});
+
 document.querySelector("#lodge-search").addEventListener("input", (event) => renderLodges(event.target.value));
 document.querySelector("#toggle-officers").addEventListener("click", () => {
   showAllOfficers = !showAllOfficers;
@@ -409,3 +435,4 @@ window.addEventListener("load", scheduleStoryCaptions);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleStoryCaptions);
 window.I18N.onChange(scheduleStoryCaptions);
 scheduleStoryCaptions();
+

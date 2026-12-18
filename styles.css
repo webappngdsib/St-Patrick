@@ -1869,3 +1869,13 @@ html.path-full {
 .legal-section li {
   margin-bottom: 0.5rem;
 }
+
+
+.athenian-card { cursor: pointer; }
+.athenian-card .consecration-note { font-size: .9rem; line-height: 1.6; margin-top: .8rem; }
+.shamrock-info { position: relative; z-index: 1; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .5rem; padding: .6rem .8rem; margin-top: .8rem; cursor: pointer; font: inherit; text-align: left; }
+.shamrock-info:focus-visible { outline: 3px solid #bca568; outline-offset: 4px; }
+.shamrock-dialog { width: min(44rem, calc(100vw - 2rem)); max-height: 85vh; overflow-y: auto; box-sizing: border-box; padding: clamp(1.4rem, 4vw, 2.8rem); border: 1px solid #bca568; border-radius: 1rem; background: #fcfaf4; color: #173d2d; line-height: 1.8; }
+.shamrock-dialog::backdrop { background: rgb(0 20 12 / .75); }
+.shamrock-dialog h2 { line-height: 1.35; padding-right: 1rem; }
+.shamrock-close { float: right; background: none; border: 0; color: inherit; font-size: 2rem; cursor: pointer; min-width: 44px; min-height: 44px; }

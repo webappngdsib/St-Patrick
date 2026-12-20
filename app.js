@@ -157,7 +157,7 @@ function renderLodges(filter = "") {
             <h3>${escapeHtml(T(item.name))}</h3>
             <p>${escapeHtml(T(item.jurisdiction))}</p>
             ${item.consecration ? `<p class="consecration-note">${escapeHtml(T(item.consecration))}</p>` : ""}
-            ${item.name === "Athenian Shamrock Lodge" ? `<button type="button" class="shamrock-info" data-shamrock-info aria-haspopup="dialog" aria-controls="shamrock-dialog"><span aria-hidden="true">☘️</span> ${escapeHtml(T("The meaning of our name (in Greek)"))}</button>` : ""}
+            ${item.name === "Athenian Shamrock Lodge" ? `<button type="button" class="shamrock-info" data-shamrock-info aria-haspopup="dialog" aria-controls="shamrock-dialog"><span aria-hidden="true">☘️</span> ${escapeHtml(T("The meaning of our name (in Greek)"))}</button><a class="consecration-link" data-consecration-link href="#athenian-consecration">${escapeHtml(T("View consecration photographs"))}</a>` : ""}
           </div>
           <span class="status">${escapeHtml(T(item.status || "Listed"))}</span>
         </article>
@@ -364,7 +364,7 @@ function wireBuilder() {
 }
 
 document.querySelector("#lodge-grid").addEventListener("click", (event) => {
-  if (!event.target.closest(".athenian-card")) return;
+  if (event.target.closest("[data-consecration-link]") || !event.target.closest(".athenian-card")) return;
   document.querySelector("#shamrock-dialog").showModal();
 });
 document.querySelector("#shamrock-close").addEventListener("click", () => document.querySelector("#shamrock-dialog").close());

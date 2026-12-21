@@ -4,9 +4,10 @@ const defaultData = {
     { year: "2026", name: "Limerick Lodge", jurisdiction: "Kentucky", status: "Chartered" },
     { year: "2025", name: "Downpatrick Lodge", jurisdiction: "Kansas", status: "Chartered" },
     { year: "2024", name: "Buru Lodge", jurisdiction: "Pacific North-West", status: "Chartered" },
-    { year: "2024", name: "Florida Lodge T.I.", jurisdiction: "Florida", status: "Time Immemorial" },
-    { year: "2024", name: "Lorica Lodge T.I.", jurisdiction: "Indiana", status: "Time Immemorial" },
-    { year: "2024", name: "Eri Lodge T.I.", jurisdiction: "England", status: "Time Immemorial" },
+    { year: "2020", name: "Florida Lodge T.I.", jurisdiction: "Florida", status: "Time Immemorial" },
+    { year: "2017", name: "Lorica Lodge T.I.", jurisdiction: "Indiana", status: "Time Immemorial" },
+    { year: "2015", name: "Lodge Fourteen Forty Eight T.I.", jurisdiction: "England", status: "Time Immemorial" },
+    { year: "2009", name: "Eri Lodge T.I.", jurisdiction: "England", status: "Time Immemorial" },
   ],
   officers: [
     { office: "Grand Commander", name: "Sir Knight Paul Weldon Johnston", postnominal: "KGC" },
@@ -20,19 +21,21 @@ const defaultData = {
     { office: "Grand Junior Deacon", name: "Sir Knight Jean-Philippe Dakhil", postnominal: "" },
     { office: "Grand Herald", name: "Sir Knight Joseph Walter McIntyre", postnominal: "" },
     { office: "Grand Herald", name: "Sir Knight Jason Critchlow Varner", postnominal: "KGC" },
+    { office: "Grand Pursuivant", name: "Sir Knight Ioannis Benetatos", postnominal: "" },
     { office: "Grand Pursuivant", name: "Sir Knight Graham John Hancock", postnominal: "" },
     { office: "Grand Pursuivant", name: "Sir Knight Simon David Robinson", postnominal: "" },
+    { office: "Grand Deacon", name: "Sir Knight Thomas Anthony Lewis", postnominal: "" },
     { office: "Grand Sentinel", name: "Sir Knight Paul Stephen Hollebone", postnominal: "" }
   ],
   commanders: [
-    { years: "1936-1988", name: "Sir Knight John Raymond Shute II" },
-    { years: "2006-2018", name: "Sir Knight David Lee Hargett Jr." },
+    { years: "1936-1988", name: "Sir Knight John Raymond Shute II", deceased: true },
+    { years: "2006-2018", name: "Sir Knight David Lee Hargett, Jr.", deceased: true },
     { years: "2018-2024", name: "Sir Knight Dolan Allen Surratt" },
     { years: "2024", name: "Sir Knight Paul Weldon Johnston" }
   ],
   grandCross: [
-    { year: "1988", name: "Sir Knight John Raymond Shute II" },
-    { year: "2006", name: "Sir Knight David Lee Hargett Jr." },
+    { year: "1988", name: "Sir Knight John Raymond Shute II", deceased: true },
+    { year: "2006", name: "Sir Knight David Lee Hargett, Jr.", deceased: true },
     { year: "2006", name: "Sir Knight Dolan Allen Surratt" },
     { year: "2011", name: "Sir Knight Paul Weldon Johnston" },
     { year: "2013", name: "Sir Knight Simon Edwin Polkinghorne" },
@@ -42,6 +45,7 @@ const defaultData = {
     { year: "2024", name: "Sir Knight Matthew Fletcher" },
     { year: "2024", name: "Sir Knight Pierre Michel Louis Meste" },
     { year: "2025", name: "Sir Knight Jason Ward Miller" },
+    { year: "2026", name: "Sir Knight Michel Vigeant" },
     { year: "2026", name: "Sir Knight Jason Critchlow Varner" },
     { year: "2026", name: "Sir Knight Yves Penne" }
   ],
@@ -91,7 +95,7 @@ const removedOfficers = new Set([
   "daniel james mckeen"
 ]);
 let data = loadData();
-let showAllOfficers = false;
+let showAllOfficers = true;
 
 function loadData() {
   try {
@@ -103,6 +107,19 @@ function loadData() {
 }
 
 function removeRetiredListings(content) {
+  // Apply the published roll once to older saved copies, preserving custom content.
+  if (content.rollRevision !== "2026-12-22") {
+    const key = name => String(name || "").toLowerCase().replace(/[.,]/g, "").replace(/\s+/g, " ").trim();
+    for (const section of ["lodges", "officers", "commanders", "grandCross"]) {
+      const previous = Array.isArray(content[section]) ? content[section] : [];
+      const official = new Set(defaultData[section].map(item => key(item.name)));
+      content[section] = [
+        ...defaultData[section].map(item => ({ ...previous.find(old => key(old.name) === key(item.name)), ...item })),
+        ...previous.filter(item => !official.has(key(item.name)))
+      ];
+    }
+    content.rollRevision = "2026-12-22";
+  }
   content.lodges = content.lodges.filter(
     ({ name }) => String(name).trim().toLowerCase() !== "eolas lodge t.i."
   );
@@ -132,6 +149,9 @@ function escapeHtml(value) {
 }
 
 if (window.SITE_I18N?.el) Object.assign(window.SITE_I18N.el, {
+  "Deceased": "Αποβιώσας",
+  "# Deceased": "# Αποβιώσαντες",
+  "Grand Deacon": "Μέγας Διάκονος",
   "Athens, Greece": "Αθήνα, Ελλάδα",
   "Consecrated": "Καθιερωμένη",
   "The meaning of our name (in Greek)": "Η σημασία του ονόματός μας",
@@ -183,16 +203,12 @@ function renderOfficers() {
 }
 
 function renderCompactList(selector, items, keyLabel) {
-  document.querySelector(selector).innerHTML = items
-    .map(
-      (item) => `
+  document.querySelector(selector).innerHTML = items.map(item => `
       <div>
         <span>${escapeHtml(item[keyLabel])}</span>
-        <strong>${escapeHtml(window.I18N.knight(item.name))}</strong>
+        <strong>${escapeHtml(window.I18N.knight(item.name))}${item.deceased ? ` <abbr title="${escapeHtml(T("Deceased"))}" aria-label="${escapeHtml(T("Deceased"))}">#</abbr>` : ""}</strong>
       </div>
-    `
-    )
-    .join("");
+    `).join("") + (items.some(item => item.deceased) ? `<p class="deceased-note">${escapeHtml(T("# Deceased"))}</p>` : "");
 }
 
 function renderNews() {

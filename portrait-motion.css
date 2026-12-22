@@ -52,3 +52,11 @@
   .hero.portrait-enhanced .portrait-mist { animation: none; }
   .portrait-motion-toggle { display: none; }
 }
+
+/* Approved living icon: original still remains as a loading and reduced-motion fallback. */
+.hero-media .portrait-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% center; opacity:0; transition:opacity .8s ease; }
+.hero.portrait-video-ready .portrait-video { opacity:1; }
+.hero.portrait-video-ready .hero-media img { animation:none; will-change:auto; }
+.gallery-item video { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#073b27; }
+#saint-patrick-iconography { scroll-margin-top:6rem; }
+@media(prefers-reduced-motion:reduce) { .hero.portrait-video-ready .portrait-video { display:none; } }

@@ -232,11 +232,12 @@ function renderGallery() {
   document.querySelector("#gallery-grid").innerHTML = data.gallery
     .map(
       (item) => `
-      <article class="gallery-item">
-        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(T(item.title))}" />
+      <article class="gallery-item"${item.src === "assets/saint-patrick-portrait.jpg" ? ' id="saint-patrick-iconography"' : ""}>
+        ${item.src === "assets/saint-patrick-portrait.jpg" ? `<video controls playsinline preload="none" poster="assets/saint-patrick-portrait.jpg" aria-label="${escapeHtml(T(item.title))}"><source src="assets/saint-patrick-blessing.mp4" type="video/mp4" /></video>` : `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(T(item.title))}" />`}
         <div>
           <strong>${escapeHtml(T(item.title))}</strong>
           <p>${escapeHtml(T(item.caption))}</p>
+          ${item.src === "assets/saint-patrick-portrait.jpg" ? '<p><a href="saint-patrick-blessing.html">☘️ ' + (document.documentElement.lang.startsWith("el") ? 'Βίντεο και κοινοποίηση' : 'Watch and share') + '</a></p>' : ""}
         </div>
       </article>
     `

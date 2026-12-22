@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="styles.css?v=consecration-20261219" />
+    <link rel="stylesheet" href="portrait-motion.css?v=20261222" />
   </head>
   <body>
     <header class="site-header" data-site-header>
@@ -37,8 +38,10 @@
 
     <main id="top">
       <section class="hero">
-        <div class="hero-media" aria-hidden="true">
-          <img src="assets/saint-patrick-portrait.jpg" alt="" />
+        <div class="hero-media" id="saint-patrick-motion" aria-hidden="true">
+          <img src="assets/saint-patrick-portrait.jpg" alt="" fetchpriority="high" decoding="async" />
+          <span class="portrait-light"></span>
+          <span class="portrait-mist"></span>
         </div>
         <div class="hero-panel">
           <p class="eyebrow">Quis Separabit</p>
@@ -60,6 +63,7 @@
           <span>Newest Lodge</span>
           <strong>Athenian Shamrock Lodge, Athens</strong>
         </aside>
+        <button class="portrait-motion-toggle" type="button" aria-controls="saint-patrick-motion" aria-pressed="false" hidden>Pause animation</button>
       </section>
 
       <section class="intro-strip" aria-label="Core identity">
@@ -607,6 +611,7 @@
     <script src="i18n.js"></script>
     <script src="app.js?v=roll-20261222"></script>
     <script src="consecration-gallery.js?v=20261219"></script>
+    <script src="portrait-motion.js?v=20261222"></script>
   </body>
 </html>
 

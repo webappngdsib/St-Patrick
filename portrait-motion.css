@@ -1,0 +1,54 @@
+/* A restrained living portrait; transforms and opacity keep motion lightweight. */
+.hero-media { overflow: hidden; }
+.hero-media img { transform: scale(1.035); transform-origin: 72% 45%; }
+.portrait-light, .portrait-mist { position: absolute; pointer-events: none; inset: -10%; opacity: 0; }
+.portrait-light {
+  background: radial-gradient(ellipse at 75% 22%, rgba(245,221,157,.28), transparent 48%);
+}
+.portrait-mist {
+  background: radial-gradient(ellipse at 80% 100%, rgba(216,230,212,.16), transparent 56%);
+}
+.hero.portrait-enhanced .hero-media img {
+  animation: patrick-portrait-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero.portrait-enhanced .portrait-light { animation: patrick-light 16s ease-in-out infinite alternate; }
+.hero.portrait-enhanced .portrait-mist { animation: patrick-mist 22s ease-in-out infinite alternate; }
+.hero.portrait-paused .hero-media img,
+.hero.portrait-paused .portrait-light,
+.hero.portrait-paused .portrait-mist { animation-play-state: paused; }
+.portrait-motion-toggle {
+  position: absolute; top: 1.15rem; right: clamp(1rem, 4vw, 4rem); z-index: 2;
+  min-height: 44px; padding: .55rem .95rem; border: 1px solid rgba(241,205,106,.55);
+  border-radius: 999px; background: rgba(3,30,20,.78); color: #f6e3a3;
+  font: inherit; font-size: .8rem; cursor: pointer;
+}
+.portrait-motion-toggle[hidden] { display: none; }
+.portrait-motion-toggle:hover { background: #073b27; }
+.portrait-motion-toggle:focus-visible { outline: 3px solid #f1cd6a; outline-offset: 4px; }
+@keyframes patrick-portrait-drift {
+  from { transform: scale(1.035) translate3d(.35%, .25%, 0); }
+  to { transform: scale(1.105) translate3d(-.65%, -.45%, 0); }
+}
+@keyframes patrick-light {
+  from { opacity: .35; transform: translate3d(-2%, 0, 0); }
+  to { opacity: .85; transform: translate3d(2%, 1%, 0); }
+}
+@keyframes patrick-mist {
+  from { opacity: .25; transform: translate3d(-2%, 1%, 0); }
+  to { opacity: .65; transform: translate3d(2%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.portrait-enhanced .hero-media img,
+  .hero.portrait-enhanced .portrait-light,
+  .hero.portrait-enhanced .portrait-mist { animation: none; will-change: auto; }
+  .hero-media img { transform: none; }
+  .portrait-light, .portrait-mist { opacity: 0; }
+  .portrait-motion-toggle { display: none; }
+}
+@media print {
+  .hero.portrait-enhanced .hero-media img,
+  .hero.portrait-enhanced .portrait-light,
+  .hero.portrait-enhanced .portrait-mist { animation: none; }
+  .portrait-motion-toggle { display: none; }
+}
